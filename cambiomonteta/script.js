@@ -35,7 +35,6 @@ var nomiValute = {
     ZAR: "Rand sudafricano"
 };
 
-// Caricamento del file XML
 
 cambi.open("GET", "eurofxref-daily.xml", true);
 
@@ -75,7 +74,6 @@ cambi.onreadystatechange = function() {
                 }
             }
 
-            // Popolamento automatico del menu
 
             var select = document.getElementById("valuta");
 
@@ -118,7 +116,6 @@ cambi.onerror = function() {
 cambi.send();
 
 
-// Funzione per convertire la valuta
 
 function converti() {
 
@@ -147,7 +144,6 @@ function converti() {
         return;
     }
 
-    // Calcolo della conversione
 
     var euro = quantita / cambio;
 
@@ -157,7 +153,7 @@ function converti() {
 
     var tasso = document.getElementById("tasso");
 
-    // Visualizzazione del risultato
+
 
     valoreEuro.textContent = euro.toLocaleString("it-IT", {
         style: "currency",
@@ -174,8 +170,6 @@ function converti() {
 
 }
 
-
-// Funzione per mostrare gli errori
 
 function mostraErrore(messaggio) {
 

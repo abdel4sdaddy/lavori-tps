@@ -1,30 +1,217 @@
-<html>
+
+<!DOCTYPE html>
+<html lang="it">
 <head>
-    <title>Convertitore Valute</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EuroConvert - Convertitore Valute</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #101827, #172b4d);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: white;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 470px;
+            background: #ffffff;
+            color: #172033;
+            padding: 35px;
+            border-radius: 22px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            color: #7b8495;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 9px;
+            color: #344054;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #dce1e9;
+            border-radius: 11px;
+            font-size: 15px;
+            background: #f8fafc;
+            outline: none;
+            color: #172033;
+            transition: 0.2s;
+        }
+
+        input:focus, select:focus {
+            border-color: #3767e8;
+            box-shadow: 0 0 0 3px rgba(55,103,232,0.12);
+        }
+
+        .convert-button {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #3767e8, #6548d9);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 5px;
+        }
+
+        .convert-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(55,103,232,0.3);
+        }
+
+        .result {
+            display: none;
+            margin-top: 25px;
+            padding: 22px;
+            background: #f0f5ff;
+            border: 1px solid #dce7ff;
+            border-radius: 14px;
+            text-align: center;
+        }
+
+        .result-label {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .result-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: #2857d5;
+            overflow-wrap: anywhere;
+        }
+
+        .exchange-rate {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 12px;
+        }
+
+        .status {
+            text-align: center;
+            font-size: 12px;
+            color: #7b8495;
+            margin-top: 22px;
+        }
+
+        .status.error {
+            color: #dc3545;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 22px;
+            color: #98a2b3;
+            font-size: 11px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px 20px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <h2>Convertitore Valute in Euro</h2>
+    <div class="container">
 
-    <p>Seleziona la valuta:</p>
+        <div class="header">
+            <div class="logo">💱</div>
+            <h1>EuroConvert</h1>
+            <p class="subtitle">Il tuo convertitore di valute internazionale</p>
+        </div>
 
-    <select id="valuta">
-        <option value="USD">Dollaro USA</option>
-        <option value="GBP">Sterlina</option>
-        <option value="CHF">Franco Svizzero</option>
-        <option value="JPY">Yen</option>
-    </select>
+        <div class="field">
+            <label for="valuta">SELEZIONA LA VALUTA</label>
+            <select id="valuta" disabled>
+                <option>Caricamento valute...</option>
+            </select>
+        </div>
 
-    <p>Inserisci la quantita':</p>
+        <div class="field">
+            <label for="quantita">IMPORTO DA CONVERTIRE</label>
+            <input
+                type="text"
+                id="quantita"
+                placeholder="Es. 100"
+                inputmode="decimal"
+            >
+        </div>
 
-    <input type="text" id="quantita">
+        <button class="convert-button" onclick="converti()">
+            Converti in Euro →
+        </button>
 
-    <br><br>
+        <div class="result" id="risultato">
+            <p class="result-label">IMPORTO CONVERTITO</p>
+            <div class="result-value" id="valoreEuro"></div>
+            <p class="exchange-rate" id="tasso"></p>
+        </div>
 
-    <input type="button" value="Converti" onclick="converti()">
+        <p class="status" id="stato">
+            Caricamento dei tassi di cambio...
+        </p>
 
-    <h3 id="risultato"></h3>
+        <div class="footer">
+            Tassi di riferimento della Banca Centrale Europea
+        </div>
+
+    </div>
 
     <script src="script.js"></script>
 
